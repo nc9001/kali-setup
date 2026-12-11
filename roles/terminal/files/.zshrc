@@ -259,6 +259,6 @@ fi
 
 # add this
 alias code='sudo -u kali code'
-alias xclip='xclip -selection clipboard'
+alias xclip='xclip -selection clipboard -d :0'
 alias venv='python3 -m venv .venv && source .venv/bin/activate'
 export PATH=$PATH:/usr/local/go/bin

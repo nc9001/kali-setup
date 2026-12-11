@@ -17,7 +17,6 @@ function print_info () {
 }
 
 playbook="ansible-playbook"
-galaxy="ansible-galaxy"
 
 # check pipx
 if [ $(command -v "pipx") ]; then
@@ -28,22 +27,21 @@ else
 fi
 
 # check ansible
-if [ $(command -v ${playbook}) ] && [ $(command -v ${galaxy}) ]; then
+if [ $(command -v ${playbook}) ]; then
     print_good "ansible installed"
 else
-    print_error "Not found $playbook or $galaxy"
+    print_error "Not found $playbook"
     print_error "Try: pipx install --include-deps ansible"
     print_error "Try: source ~/.local/share/pipx/venvs/ansible/bin/activate"
     exit 2
 fi
 
 # ansible-playbook install
-if [ -f "requirement.yml" ] && [ -f "main.yml" ]; then
+if [ -f "main.yml" ]; then
     print_info "install ansible"
-    ${galaxy} install -r requirement.yml
     ${playbook} main.yml -K
 else
-    print_error "Not found: requirement.yml or main.yml"
+    print_error "Not found: main.yml"
     exit 2
 fi
 

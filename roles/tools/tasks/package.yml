@@ -18,4 +18,3 @@
       - xxd
       - gdb
       - ntpsec-ntpdate
-      - xclip
